@@ -1,11 +1,12 @@
 FROM n8nio/n8n:latest
 
-# Instalar postgresql-client, python3 e pip
-RUN apk add --no-cache \
+# Atualizar índice de pacotes e instalar dependências
+RUN apk update && apk add --no-cache \
   postgresql-client \
   python3 \
   py3-pip \
-  bash
+  bash \
+  curl
 
 # Instalar bibliotecas Python úteis para backup
 RUN pip3 install --no-cache-dir \
